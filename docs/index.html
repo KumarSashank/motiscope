@@ -72,6 +72,16 @@
   .tagline{font-size:clamp(17px,2.6vw,21px);color:var(--ink-dim);max-width:36ch;margin:14px 0 0}
   .tagline b{color:var(--ink);font-weight:600}
   .badges{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+  /* Product Hunt badge: two theme variants, toggled to match the site's own theme
+     (attribute wins over the prefers-color-scheme fallback, same as everything else here). */
+  .ph-badge{display:inline-block;margin:20px 0 0;line-height:0}
+  .ph-badge img{width:250px;height:54px}
+  .ph-badge .ph-light{display:none}
+  @media (prefers-color-scheme: light){ .ph-badge .ph-dark{display:none} .ph-badge .ph-light{display:inline-block} }
+  :root[data-theme="dark"]  .ph-badge .ph-light{display:none}
+  :root[data-theme="dark"]  .ph-badge .ph-dark{display:inline-block}
+  :root[data-theme="light"] .ph-badge .ph-dark{display:none}
+  :root[data-theme="light"] .ph-badge .ph-light{display:inline-block}
   .badge{font-family:var(--mono);font-size:11.5px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);color:var(--ink-dim);display:inline-flex;gap:6px;align-items:center}
   .badge b{color:var(--ink)} .badge .k{color:var(--ink-faint)}
   .badge.accent{border-color:color-mix(in oklab,var(--ind) 45%,var(--line));background:color-mix(in oklab,var(--ind) 12%,transparent);color:var(--ink)}
@@ -197,6 +207,12 @@
       <a class="cta primary" href="#install">Install</a>
       <a class="cta ghost" href="https://github.com/KumarSashank/motiscope">View on GitHub &#8599;</a>
     </div>
+    <a class="ph-badge" href="https://www.producthunt.com/products/motiscope?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-motiscope" target="_blank" rel="noopener noreferrer">
+      <img class="ph-dark"  src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1207478&amp;theme=dark"
+           alt="Motiscope - Screen record any animation, get the code | Product Hunt" width="250" height="54" loading="lazy">
+      <img class="ph-light" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1207478&amp;theme=light"
+           alt="Motiscope - Screen record any animation, get the code | Product Hunt" width="250" height="54" loading="lazy">
+    </a>
     <div class="install" id="install">
       <div><span class="cm"># Claude Code</span></div>
       <div><span class="p">/plugin</span> <span class="c">marketplace add github:KumarSashank/motiscope</span></div>
